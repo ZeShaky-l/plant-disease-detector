@@ -1,18 +1,23 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
 .venv/
 venv/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Dataset
-ml-pipeline/datasets/raw/
-ml-pipeline/datasets/processed/
-
-# Training artifacts
-ml-pipeline/checkpoints/
+ml_pipeline/datasets/raw/
+ml_pipeline/datasets/processed/validation.csv
+ml_pipeline/datasets/processed/test.csv
 
 # Cache
 .cache/
+
+# IDE
+.vscode/
+.idea/

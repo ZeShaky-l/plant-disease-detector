@@ -4,8 +4,8 @@ import pandas as pd
 from pathlib import Path
 from PIL import Image
 
-from models.architecture import PlantDiseaseCNN
-from preprocessing.transforms import validation_transforms
+from ml_pipeline.models.architecture import PlantDiseaseCNN
+from ml_pipeline.preprocessing.transforms import validation_transforms
 
 
 # --------------------------------------------------
@@ -53,6 +53,8 @@ class PlantDiseasePredictor:
             map_location=DEVICE,
             weights_only=True
         )
+        self.checkpoint_info = checkpoint
+        self.device = DEVICE
 
         self.model.load_state_dict(
             checkpoint["model_state_dict"]
